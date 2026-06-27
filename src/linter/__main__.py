@@ -42,6 +42,10 @@ def scan_path(path):
 
 
 def main(argv=None):
+    try:  # ensure Korean output renders on Windows (cp949) consoles
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv:
         print("usage: python -m linter (scan <path> | selftest)")

@@ -5,12 +5,13 @@ from linter.rules.rewrite_table import rewrite_for
 
 
 def _dedupe(findings):
-    """Drop a finding whose span is fully contained in another's (keep the longer)."""
+    """Drop a finding whose span is fully contained in another's of the SAME rule.
+    Cross-rule overlaps and equal-span distinct rules are both kept (no silent loss)."""
     ordered = sorted(findings, key=lambda f: (f["span"][0], -(f["span"][1] - f["span"][0])))
     kept = []
     for f in ordered:
         s, e = f["span"]
-        if any(k["span"][0] <= s and e <= k["span"][1] for k in kept):
+        if any(k["rule_id"] == f["rule_id"] and k["span"][0] <= s and e <= k["span"][1] for k in kept):
             continue
         kept.append(f)
     return kept

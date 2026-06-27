@@ -65,7 +65,7 @@ python -m linter selftest             # 골든 픽스처 검증 (14 passed)
 
 - **골든 픽스처 selftest**: 메디테라피 실제 문구(`재구매율 1위`, `피부 재생`, 포트만토 `…모톡스…`) + MFDS 확인 예외(`식물 엑소좀` 통과) + **적대적 변형**(`여드름  치료` 이중공백, `식물엑소좀` 붙임)을 라벨링. 결과: **14 passed, 0 failed** (`src/fixtures/sample-listing/selftest.log`).
 - **결정론**: 엔진은 순수 함수 + 고정 리라이트표 → 동일 입력=동일 출력. 심사자가 `score_claim("엑소좀")`→high, `score_claim("식물 엑소좀")`→통과를 직접 재현 가능 (`src/fixtures/sample-listing/mcp-transcript.txt`).
-- **유닛 테스트**: 레이어별 24개. `cd src && python -m unittest discover -s tests -t . -v`
+- **유닛 테스트**: 32개(레이어별 + 적대적 리뷰 회귀 테스트). `cd src && python -m unittest discover -s tests -t . -v`
 - **데모**: `src/fixtures/sample-listing/listing.txt` 스캔 시 9개 위반 탐지 + 준수 표현 2개(식물 엑소좀/여드름 완화)는 미탐지.
 - **출처 추적성**: 모든 규칙 → `src/rules/evidence.md`의 공개 URL + 조문.
 
@@ -100,6 +100,7 @@ logs/                           # AI 대화 로그(원본)
 - **자유 텍스트 한국어 재현율은 완벽하지 않음** — 새로운 완곡 표현은 피해갈 수 있음(정밀도 우선, 망라적 아님).
 - **텍스트만** 검사 — 이미지(JPG에 박힌 카피)·전체 시각 인상은 미대상.
 - **룰팩은 스냅샷** — 규정 변경 시 갱신 필요(그래서 버전드 `rulepack.json`).
+- `최고`/`최상` 등 배타적 절대표현은 식약처 별표의 verbatim 목록이라 **의도적으로 광범위하게** 탐지(low·권고). 일상 회화체 카피에선 노이즈가 될 수 있으나, 광고 카피 사전점검 목적상 "검토 권고"가 의도된 동작.
 - 제재 기사에 "제13조 **제1호**" 문구는 없으며(의약품 오인=제1호는 합리적 추론), 「네리아셀룰라이트PPC크림」은 현대교역 제품임을 명시.
 
 ---

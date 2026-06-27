@@ -1,5 +1,5 @@
 import unittest
-from linter.engine import scan, build_checklist
+from linter.engine import scan, build_checklist, _dedupe
 
 
 class TestEngine(unittest.TestCase):
@@ -22,6 +22,17 @@ class TestEngine(unittest.TestCase):
 
     def test_deterministic_same_input_same_output(self):
         self.assertEqual(scan("엑소좀 피부 재생"), scan("엑소좀 피부 재생"))
+
+    def test_dedupe_keeps_distinct_rules_same_span(self):
+        # two DIFFERENT rules at the same span must both survive (no silent loss)
+        a = {"rule_id": "AAA", "span": [0, 4]}
+        b = {"rule_id": "BBB", "span": [0, 4]}
+        self.assertEqual({f["rule_id"] for f in _dedupe([a, b])}, {"AAA", "BBB"})
+
+    def test_dedupe_drops_same_rule_nested(self):
+        outer = {"rule_id": "X", "span": [0, 6]}
+        inner = {"rule_id": "X", "span": [2, 4]}
+        self.assertEqual(len(_dedupe([outer, inner])), 1)
 
     def test_checklist_from_substantiation(self):
         rows = build_checklist(scan("재구매율 1위"))

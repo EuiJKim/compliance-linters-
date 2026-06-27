@@ -63,6 +63,10 @@ def _handle(msg):
 
 
 def main():
+    try:  # ensure UTF-8 JSON on Windows (cp949) consoles
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
     for line in sys.stdin:
         line = line.strip()
         if not line:

@@ -24,6 +24,16 @@ class TestProhibit(unittest.TestCase):
     def test_clean_copy_no_findings(self):
         self.assertEqual(prohibit.scan("수분 가득 보습 크림"), [])
 
+    def test_needle_pronoun_not_flagged(self):
+        # "니들" = colloquial "you guys"; must NOT be a high-severity needle finding
+        self.assertNotIn("PROC-NEEDLE", self.ids("니들이 필요해"))
+
+    def test_needle_context_is_flagged(self):
+        self.assertIn("PROC-NEEDLE", self.ids("니들 패치"))
+
+    def test_micro_needle_still_flagged(self):
+        self.assertIn("PROC-NEEDLE", self.ids("마이크로 니들"))
+
 
 if __name__ == "__main__":
     unittest.main()

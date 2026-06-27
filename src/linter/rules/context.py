@@ -3,6 +3,7 @@
 - 여드름/아토피/피부염 + 치료/치유 banned, but + 완화 allowed
 - 피부나이 only fires with a numeric modifier (피부나이 -10살)
 """
+import functools
 import json
 import os
 import re
@@ -16,9 +17,14 @@ _TREAT_CONDITIONS = ("여드름", "아토피", "피부염")
 _TREAT_VERBS = ("치료", "치유", "완치")
 
 
-def _ctx(rule_id):
+@functools.lru_cache(maxsize=1)
+def _pack():
     with open(_RULEPACK, encoding="utf-8") as fh:
-        return json.load(fh)["context"][rule_id]
+        return json.load(fh)
+
+
+def _ctx(rule_id):
+    return _pack()["context"][rule_id]
 
 
 def _exosome(text):

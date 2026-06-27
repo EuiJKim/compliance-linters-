@@ -1,4 +1,5 @@
 """Layer 1 — unconditional prohibited tokens, data-driven from rulepack.json."""
+import functools
 import json
 import os
 import re
@@ -8,9 +9,14 @@ from linter.model import make_finding
 _RULEPACK = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "data", "rulepack.json"))
 
 
-def _rules():
+@functools.lru_cache(maxsize=1)
+def _pack():
     with open(_RULEPACK, encoding="utf-8") as fh:
-        return json.load(fh)["prohibit"]
+        return json.load(fh)
+
+
+def _rules():
+    return _pack()["prohibit"]
 
 
 def scan(text):
