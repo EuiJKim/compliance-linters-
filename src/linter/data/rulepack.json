@@ -1,0 +1,33 @@
+{
+  "version": "2025.01",
+  "prohibit": [
+    {"id": "DRUG-REGEN", "severity": "high", "category": "의약품 오인", "clause": "화장품법 제13조 제1호",
+     "patterns": ["피부\\s*재생", "세포\\s*재생"], "source": "https://kcia.or.kr/ad/about/law.php"},
+    {"id": "DRUG-ANTI", "severity": "high", "category": "의약품 오인", "clause": "화장품법 제13조 제1호",
+     "patterns": ["항염", "항균", "살균", "항암"], "source": "https://kcia.or.kr/ad/about/law.php"},
+    {"id": "DRUG-WOUND", "severity": "high", "category": "의약품 오인", "clause": "화장품법 제13조 제1호",
+     "patterns": ["상처\\s*치유", "상처\\s*치료"], "source": "https://kcia.or.kr/ad/about/law.php"},
+    {"id": "PROC-NEEDLE", "severity": "high", "category": "시술 오인", "clause": "화장품법 제13조 제1호",
+     "patterns": ["마이크로\\s*니들", "\\bMTS\\b", "니들"], "source": "https://www.cosinkorea.com/news/article.html?no=54081"},
+    {"id": "PROC-DERMIS", "severity": "high", "category": "시술 오인", "clause": "화장품법 제13조 제1호",
+     "patterns": ["진피층\\s*(까지|에)?\\s*(침투|전달)", "진피\\s*침투"], "source": "https://www.cosinkorea.com/news/article.html?no=54081"},
+    {"id": "PROC-BOTOX", "severity": "high", "category": "의약품·시술 오인", "clause": "화장품법 제13조 제1호",
+     "patterns": ["보톡스", "모톡스"], "source": "https://kcia.or.kr/ad/about/law.php"},
+    {"id": "CHANNEL-EXCLUSIVE", "severity": "medium", "category": "전문·시술 오인", "clause": "화장품법 제13조 제2호 / 식약처 금지표현 별표",
+     "patterns": ["병원전용", "피부과시술용", "피부과전용", "약국전용", "의사추천", "의사처방"], "source": "https://www.cosinkorea.com/news/article.html?no=54081"}
+  ],
+  "context": {
+    "CTX-EXOSOME": {"severity": "high", "category": "원료·시술 오인", "clause": "식약처 금지표현 별표(2025-01-21)",
+      "source": "https://www.beautynury.com/m/news/view/106793"},
+    "CTX-TREAT": {"severity": "high", "category": "의약품 오인", "clause": "화장품법 제13조 제1호",
+      "source": "https://kcia.or.kr/ad/about/law.php"},
+    "CTX-SKINAGE": {"severity": "medium", "category": "사실과 다름·오인", "clause": "식약처 금지표현 별표(2025-01-21)",
+      "source": "https://www.cosinkorea.com/news/article.html?no=54081"}
+  },
+  "substantiation": {
+    "SUB-ABSOLUTE": {"severity": "low", "category": "배타적 절대표현(미실증)", "clause": "화장품법 제13조 제4호 / 별표 배타적 절대표현(최고/최상 등)",
+      "patterns": ["최고", "최상", "넘버원", "No\\.?\\s*1", "\\d+\\s*위"], "source": "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1301&ccfNo=4&cciNo=2&cnpClsNo=1"},
+    "SUB-FUNCTIONAL": {"severity": "medium", "category": "기능성 오인·범위초과", "clause": "화장품법 제13조 제2호",
+      "patterns": ["미백", "주름\\s*개선", "자외선\\s*차단", "탈모\\s*완화"], "skip_if": "기능성화장품", "source": "https://kcia.or.kr/ad/about/law.php"}
+  }
+}

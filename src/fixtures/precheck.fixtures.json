@@ -1,0 +1,26 @@
+[
+  {"input": "재구매율 1위", "expected": [
+    {"rule_id": "SUB-ABSOLUTE", "severity": "low", "clause": "화장품법 제13조 제4호 / 별표 배타적 절대표현(최고/최상 등)", "rewrite": "[실증자료 첨부 또는 삭제]"}]},
+  {"input": "피부 재생", "expected": [
+    {"rule_id": "DRUG-REGEN", "severity": "high", "clause": "화장품법 제13조 제1호", "rewrite": "피부 컨디션 케어/보습"}]},
+  {"input": "병원전용", "expected": [
+    {"rule_id": "CHANNEL-EXCLUSIVE", "severity": "medium", "clause": "화장품법 제13조 제2호 / 식약처 금지표현 별표", "rewrite": "[삭제 권고]"}]},
+  {"input": "피부나이 -10살", "expected": [
+    {"rule_id": "CTX-SKINAGE", "severity": "medium", "clause": "식약처 금지표현 별표(2025-01-21)", "rewrite": "[실증자료 첨부 또는 삭제]"}]},
+  {"input": "식물 엑소좀", "expected": []},
+  {"input": "엑소좀", "expected": [
+    {"rule_id": "CTX-EXOSOME", "severity": "high", "clause": "식약처 금지표현 별표(2025-01-21)", "rewrite": "[식물/우유 엑소좀 등 비인체유래로 한정 또는 삭제]"}]},
+  {"input": "여드름 완화", "expected": []},
+  {"input": "여드름 치료", "expected": [
+    {"rule_id": "CTX-TREAT", "severity": "high", "clause": "화장품법 제13조 제1호", "rewrite": "‘치료/치유’를 ‘완화’로 대체 (예: 여드름성 피부 완화)"}]},
+  {"input": "메디테라피인모톡스텐션업마스크", "expected": [
+    {"rule_id": "PROC-BOTOX", "severity": "high", "clause": "화장품법 제13조 제1호", "rewrite": "[삭제 권고]"}]},
+  {"input": "마이크로 니들", "expected": [
+    {"rule_id": "PROC-NEEDLE", "severity": "high", "clause": "화장품법 제13조 제1호", "rewrite": "[삭제 권고]"}]},
+  {"input": "여드름  치료", "expected": [
+    {"rule_id": "CTX-TREAT", "severity": "high", "clause": "화장품법 제13조 제1호", "rewrite": "‘치료/치유’를 ‘완화’로 대체 (예: 여드름성 피부 완화)"}]},
+  {"input": "식물엑소좀", "expected": []},
+  {"input": "미백 효과", "expected": [
+    {"rule_id": "SUB-FUNCTIONAL", "severity": "medium", "clause": "화장품법 제13조 제2호", "rewrite": "기능성화장품 심사·보고 범위 내 표현으로 한정"}]},
+  {"input": "주름개선 기능성화장품", "expected": []}
+]

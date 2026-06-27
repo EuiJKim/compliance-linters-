@@ -1,0 +1,4 @@
+{
+  "SUB-ABSOLUTE": {"evidence_type": "객관적 실증자료(소비자조사·판매/시장점유 데이터 등)", "clause": "화장품법 제14조(표시·광고 실증)", "source": "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1301&ccfNo=4&cciNo=2&cnpClsNo=2"},
+  "SUB-FUNCTIONAL": {"evidence_type": "기능성화장품 심사/보고 + 인체적용시험 또는 인체외시험 자료", "clause": "화장품법 제13조 제2호 / 제14조", "source": "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1301&ccfNo=4&cciNo=2&cnpClsNo=2"}
+}

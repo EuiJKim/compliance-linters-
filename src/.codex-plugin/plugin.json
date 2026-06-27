@@ -1,0 +1,7 @@
+{
+  "name": "cosmetic-ad-compliance",
+  "version": "0.1.0",
+  "description": "Pre-screens Korean cosmetics ad copy against 화장품법 제13조 and the MFDS prohibited-expression list, and builds a 제14조 substantiation checklist. Three layers: deterministic prohibition, context tagging, and evidence-gating. Anchored on Meditherapy's 2025 MFDS advertising-suspension sanction.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
