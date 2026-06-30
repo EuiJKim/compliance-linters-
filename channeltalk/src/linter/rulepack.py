@@ -1,4 +1,4 @@
-"""Cached loader for the frozen dark-pattern rule pack (metadata + statute mapping)."""
+"""Cached loader for the frozen Channel Talk rule pack (metadata + doc/statute mapping)."""
 import functools
 import json
 import os

@@ -8,6 +8,7 @@ from linter.rulepack import meta
 from linter.scope import boot_objects, view_of
 
 _SCRIPT_TAG = re.compile(r"<script\b[^>]*ch-plugin-web\.js[^>]*>", re.IGNORECASE)
+_HAS_ASYNC = re.compile(r"(?<![\w-])async(?![\w-])", re.IGNORECASE)  # the async attribute, not data-async
 _ASYNC_FALSE = re.compile(r"\.async\s*=\s*false")
 _USE_CLIENT = re.compile(r"['\"]use client['\"]")
 _REACT = re.compile(r"from\s+['\"]react['\"]|useEffect|useState|export\s+default\s+function")
@@ -25,7 +26,7 @@ def scan(text):
     out = []
     # CHT006 — synchronous SDK script loading
     for m in _SCRIPT_TAG.finditer(text):
-        if "async" not in m.group(0).lower():
+        if not _HAS_ASYNC.search(m.group(0)):
             out.append(_emit("CHT006", m.group(0)[:60], m.span()))
     for m in _ASYNC_FALSE.finditer(text):
         out.append(_emit("CHT006", m.group(0), m.span()))

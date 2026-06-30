@@ -6,8 +6,14 @@ consent-before-boot proximity check.
 boot_objects(): the load-bearing novelty. To answer "is memberHash inside the SAME
 boot() call as this memberId?", a generic text window is not enough — a distant boot
 or a commented hash would mask a real omission. boot_objects() finds each
-ChannelIO('boot', {...}) / .boot({...}) call and BRACE-BALANCES the option object
-(string- and comment-aware), returning exactly that one object's text. Pure function.
+ChannelIO('boot', {...}) / ChannelService.boot({...}) call and BRACE-BALANCES the
+option object, returning exactly that one object's text. Pure function.
+
+Balancer awareness: string literals ('/"/`, incl. escaped quotes) and // and /* */
+comments are handled. KNOWN LIMITATION: a JavaScript regex literal whose body contains
+an unbalanced brace (e.g. `{re: /a}/}`) can truncate the object early — regex-literal
+lexing is intentionally omitted (it is ambiguous with division and not worth the risk
+for an unusual boot-option value). Such a case under-reads, never crashes.
 """
 import re
 

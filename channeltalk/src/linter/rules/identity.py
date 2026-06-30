@@ -6,9 +6,10 @@ from linter.model import make_finding
 from linter.rulepack import meta
 from linter.scope import boot_objects
 
-_MEMBERID = re.compile(r"\bmemberId\s*:")
-_MEMBERHASH = re.compile(r"\bmemberHash\s*:")
-_HASH_LITERAL = re.compile(r"\bmemberHash\s*:\s*['\"]")
+# match plain (memberId:), quoted ('memberId':) and shorthand ({memberId}) keys
+_MEMBERID = re.compile(r"(?<![\w$])['\"]?memberId['\"]?\s*(?::|[,}])")
+_MEMBERHASH = re.compile(r"(?<![\w$])['\"]?memberHash['\"]?\s*(?::|[,}])")
+_HASH_LITERAL = re.compile(r"['\"]?memberHash['\"]?\s*:\s*['\"]")
 
 
 def _emit(rule_id, label, pos):

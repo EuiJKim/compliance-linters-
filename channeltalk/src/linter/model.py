@@ -6,11 +6,11 @@ def make_finding(match, rule_id, severity, clause, category, source, span,
     return {
         "match": match,
         "rule_id": rule_id,
-        "severity": severity,        # "high" | "medium" | "low"
-        "clause": clause,            # e.g. "화장품법 제13조 제1호"
-        "category": category,        # e.g. "의약품 오인"
+        "severity": severity,        # "error" | "warn" | "info"
+        "clause": clause,            # Channel Talk doc or statute (e.g. "개인정보보호법 제23조")
+        "category": category,        # short rule category label
         "source": source,            # public URL
         "span": [span[0], span[1]],
-        "rewrite": rewrite,          # filled by engine from rewrite_table
-        "substantiation": substantiation,  # dict for Layer 3, else None
+        "rewrite": rewrite,          # remediation suggestion
+        "substantiation": substantiation,  # unused here; kept for shape compatibility
     }
