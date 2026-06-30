@@ -1,0 +1,14 @@
+PASS  known-bad-checkout (live MRT drip pattern)
+PASS  clean-remediated (KCA-accepted fix)
+PASS  scope-footer-total (footer total must NOT suppress first-screen drip)
+PASS  autorenew-bad
+PASS  autorenew-clean
+PASS  reprompt-bad
+PASS  reprompt-clean
+PASS  baseline-child-bad
+PASS  baseline-child-clean
+PASS  seller-missing-info
+PASS  seller-invalid-brn (checksum fails)
+PASS  seller-clean (valid BRN + identity)
+
+12 passed, 0 failed

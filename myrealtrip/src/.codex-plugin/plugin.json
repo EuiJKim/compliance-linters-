@@ -1,0 +1,7 @@
+{
+  "name": "honest-ux-darkpattern",
+  "version": "0.1.0",
+  "description": "Static linter that flags e-commerce/travel checkout dark patterns against 공정위 다크패턴 6유형 + 전자상거래법 제21조의2 — drip pricing (first-screen total missing), pre-checked paid add-ons, hidden auto-renew, nagging re-prompts, and missing seller info (사업자등록번호 checksum). Block-scoped, deterministic, stdlib-only. Anchored on MyRealTrip's 한국소비자원-named drip-pricing finding.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

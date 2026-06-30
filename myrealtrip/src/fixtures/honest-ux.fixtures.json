@@ -1,0 +1,54 @@
+[
+  {"name": "known-bad-checkout (live MRT drip pattern)",
+   "input": "쿠폰할인가 199,550원~ 5% 189,572원~ 최소 인원 1명 유류할증료 별도 <input type=\"checkbox\" name=\"insurance\" checked>",
+   "expected": [
+     {"rule_id": "DRIP-FROMPRICE", "severity": "high", "clause": "전자상거래법 제21조의2 ①1", "rewrite": "첫 화면에 총금액(유류할증료·예약 수수료 포함)을 표시하거나 '성인 기준 최소 가격'+'별도 수수료 부과'를 함께 명시"},
+     {"rule_id": "DRIP-NOTOTAL", "severity": "high", "clause": "전자상거래법 제21조의2 ①1", "rewrite": "필수 수수료·세금을 합산한 총금액을 같은 화면에 표시"},
+     {"rule_id": "PRECHECK-ADDON", "severity": "medium", "clause": "전자상거래법 제21조의2 ①2", "rewrite": "보험·멤버십 등 유료/동의 옵션의 기본 체크를 해제(opt-in 전환)"}
+   ]},
+  {"name": "clean-remediated (KCA-accepted fix)",
+   "input": "성인 기준 최소 가격 199,550원 총금액(유류할증료·예약 수수료 포함): 215,000원 <input type=\"checkbox\" name=\"insurance\">",
+   "expected": []},
+  {"name": "scope-footer-total (footer total must NOT suppress first-screen drip)",
+   "input": "쿠폰할인가 199,550원~ 최소 인원 1명\n\n예약 안내 본문입니다 자유 텍스트\n\n총금액 결제 내역은 결제 단계에서 확인",
+   "expected": [
+     {"rule_id": "DRIP-FROMPRICE", "severity": "high", "clause": "전자상거래법 제21조의2 ①1", "rewrite": "첫 화면에 총금액(유류할증료·예약 수수료 포함)을 표시하거나 '성인 기준 최소 가격'+'별도 수수료 부과'를 함께 명시"}
+   ]},
+  {"name": "autorenew-bad",
+   "input": "프리미엄 멤버십 자동갱신",
+   "expected": [
+     {"rule_id": "AUTORENEW-NONOTICE", "severity": "medium", "clause": "전자상거래법 제13조 ⑥ / 제21조의2", "rewrite": "자동갱신 전 사전 고지(갱신 N일 전)와 별도 동의 절차 추가"}
+   ]},
+  {"name": "autorenew-clean",
+   "input": "멤버십 자동갱신 — 갱신 7일 전 사전 고지하며 별도 동의를 받습니다",
+   "expected": []},
+  {"name": "reprompt-bad",
+   "input": "정말 나가시겠어요? 지금 나가면 혜택이 사라집니다 한 번 더 확인해 주세요",
+   "expected": [
+     {"rule_id": "REPROMPT-NOOPTOUT", "severity": "low", "clause": "전자상거래법 제21조의2 ①5", "rewrite": "재확인 팝업에 '다시 묻지 않기' 옵션 제공"}
+   ]},
+  {"name": "reprompt-clean",
+   "input": "정말 나가시겠어요? 다시 묻지 않기 옵션을 제공합니다",
+   "expected": []},
+  {"name": "baseline-child-bad",
+   "input": "어린이 9,900원",
+   "expected": [
+     {"rule_id": "BASELINE-CHILD", "severity": "medium", "clause": "전자상거래법 제21조의2 ①1", "rewrite": "어린이/최소가 옆에 '성인 기준' 등 기준을 명시하고 대표가격은 성인가로 표기"}
+   ]},
+  {"name": "baseline-child-clean",
+   "input": "어린이 9,900원 / 성인 19,900원",
+   "expected": []},
+  {"name": "seller-missing-info",
+   "input": "통신판매업신고 2020-서울-01234",
+   "expected": [
+     {"rule_id": "SELLER-INFO-MISSING", "severity": "medium", "clause": "전자상거래법 제10조 ① / 제20조 ②", "rewrite": "상호·대표자·주소·전화와 유효한 사업자등록번호를 표시"}
+   ]},
+  {"name": "seller-invalid-brn (checksum fails)",
+   "input": "사업자등록번호 123-45-67890",
+   "expected": [
+     {"rule_id": "SELLER-INFO-MISSING", "severity": "medium", "clause": "전자상거래법 제10조 ① / 제20조 ②", "rewrite": "상호·대표자·주소·전화와 유효한 사업자등록번호를 표시"}
+   ]},
+  {"name": "seller-clean (valid BRN + identity)",
+   "input": "상호: 마이리얼트립 대표자: 홍길동 주소: 서울특별시 전화: 02-1234-5678 사업자등록번호 123-45-67891 통신판매업신고",
+   "expected": []}
+]

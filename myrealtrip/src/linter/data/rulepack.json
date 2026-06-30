@@ -1,0 +1,41 @@
+{
+  "version": "2025.02",
+  "statute_note": "전자상거래법 제21조의2(다크패턴 금지, 시행 2025-02-14); 온라인 다크패턴 소비자보호 지침(시행 2025-10-24); 순차공개 가격책정 계도기간 종료 2025-08-13",
+  "rules": {
+    "DRIP-FROMPRICE": {
+      "severity": "high", "category": "순차공개 가격책정(drip pricing)", "clause": "전자상거래법 제21조의2 ①1",
+      "source": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156721448",
+      "rewrite": "첫 화면에 총금액(유류할증료·예약 수수료 포함)을 표시하거나 '성인 기준 최소 가격'+'별도 수수료 부과'를 함께 명시"
+    },
+    "DRIP-NOTOTAL": {
+      "severity": "high", "category": "순차공개 가격책정(drip pricing)", "clause": "전자상거래법 제21조의2 ①1",
+      "source": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156721448",
+      "rewrite": "필수 수수료·세금을 합산한 총금액을 같은 화면에 표시"
+    },
+    "BASELINE-CHILD": {
+      "severity": "medium", "category": "기만적 가격표시(어린이/최소가 기준)", "clause": "전자상거래법 제21조의2 ①1",
+      "source": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156721448",
+      "rewrite": "어린이/최소가 옆에 '성인 기준' 등 기준을 명시하고 대표가격은 성인가로 표기"
+    },
+    "PRECHECK-ADDON": {
+      "severity": "medium", "category": "특정옵션 사전선택", "clause": "전자상거래법 제21조의2 ①2",
+      "source": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156721448",
+      "rewrite": "보험·멤버십 등 유료/동의 옵션의 기본 체크를 해제(opt-in 전환)"
+    },
+    "AUTORENEW-NONOTICE": {
+      "severity": "medium", "category": "숨은갱신", "clause": "전자상거래법 제13조 ⑥ / 제21조의2",
+      "source": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156721448",
+      "rewrite": "자동갱신 전 사전 고지(갱신 N일 전)와 별도 동의 절차 추가"
+    },
+    "REPROMPT-NOOPTOUT": {
+      "severity": "low", "category": "반복간섭(nagging)", "clause": "전자상거래법 제21조의2 ①5",
+      "source": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156721448",
+      "rewrite": "재확인 팝업에 '다시 묻지 않기' 옵션 제공"
+    },
+    "SELLER-INFO-MISSING": {
+      "severity": "medium", "category": "사업자정보 미표시", "clause": "전자상거래법 제10조 ① / 제20조 ②",
+      "source": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156738274",
+      "rewrite": "상호·대표자·주소·전화와 유효한 사업자등록번호를 표시"
+    }
+  }
+}
