@@ -1,0 +1,46 @@
+{
+  "version": "2025.06",
+  "note": "Channel Talk = 수탁자(개인정보보호법 제26조 위탁), 제3자(제17조) 아님. ERROR/WARN은 순수 정적 분석으로 CI 차단; INFO는 비차단 자문.",
+  "rules": {
+    "CHT001": {
+      "severity": "error", "category": "사용자 검증 누락(impersonation)", "clause": "Channel Talk User Verification (memberHash/HMAC-SHA256)",
+      "source": "https://developers.channel.io/en/articles/cca4bd14",
+      "rewrite": "boot 호출에 서버에서 생성한 memberHash(HMAC-SHA256)를 memberId와 함께 전달"
+    },
+    "CHT002": {
+      "severity": "error", "category": "orphan memberHash", "clause": "Channel Talk Boot Option",
+      "source": "https://developers.channel.io/en/articles/7f1c7aed",
+      "rewrite": "memberHash와 함께 memberId를 전달 (둘 다 필요)"
+    },
+    "CHT003": {
+      "severity": "error", "category": "정적(하드코딩) 해시 노출", "clause": "Channel Talk User Verification",
+      "source": "https://developers.channel.io/en/articles/cca4bd14",
+      "rewrite": "memberHash는 백엔드 생성값을 변수로 전달 (문자열 하드코딩 금지)"
+    },
+    "CHT004": {
+      "severity": "error", "category": "클라이언트 시크릿 노출", "clause": "Channel Talk User Verification (secret key)",
+      "source": "https://developers.channel.io/en/articles/cca4bd14",
+      "rewrite": "HMAC 생성은 서버에서 수행하고 시크릿 키를 클라이언트에 두지 않음"
+    },
+    "CHT005": {
+      "severity": "error", "category": "민감/고유식별정보 과다 전송", "clause": "개인정보보호법 제23조 민감정보·제24조 고유식별정보·제3조 최소수집",
+      "source": "https://www.law.go.kr/lsEfInfoP.do?lsiSeq=195062",
+      "rewrite": "주민번호·카드·계좌·비밀번호 등 민감/고유식별정보를 위젯 profile로 전송하지 않음(최소수집)"
+    },
+    "CHT006": {
+      "severity": "warn", "category": "동기 스크립트 로딩(성능)", "clause": "Channel Talk Web Quickstart (async loading)",
+      "source": "https://developers.channel.io/docs/web-quickstart",
+      "rewrite": "SDK 스크립트를 async로 로드 (s.async = true)"
+    },
+    "CHT007": {
+      "severity": "info", "category": "서버사이드 실행 가능성(자문)", "clause": "Channel Talk Web Quickstart (client-side only)",
+      "source": "https://developers.channel.io/docs/web-quickstart",
+      "rewrite": "SDK 호출을 클라이언트 전용으로 보장 ('use client' 등) — 자문(비차단)"
+    },
+    "CHT008": {
+      "severity": "warn", "category": "동의 전 PII 전송", "clause": "개인정보보호법 제15조 동의·제26조 위탁",
+      "source": "https://www.mt.co.kr/future/2023/04/26/2023042409573285108",
+      "rewrite": "사용자 동의 확인 후 profile을 포함해 boot 호출 (2023 미동의 이관 패턴 답습 주의)"
+    }
+  }
+}

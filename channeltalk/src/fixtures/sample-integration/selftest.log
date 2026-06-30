@@ -1,0 +1,17 @@
+PASS  CHT001 impersonation (memberId, no memberHash)
+PASS  CHT002 orphan memberHash
+PASS  CHT003 static hardcoded hash
+PASS  CHT004 client-side HMAC secret
+PASS  CHT004 clean (server-side note)
+PASS  CHT005 sensitive PII overshare (consent-gated to isolate)
+PASS  CHT005 clean (minimal profile, consent-gated)
+PASS  CHT006 sync script tag
+PASS  CHT006 clean (async)
+PASS  CHT007 server-side risk (react, no use client)
+PASS  CHT007 clean (use client)
+PASS  CHT008 PII boot before consent
+PASS  CHT008 clean (consent-gated)
+PASS  CHT009 anonymous boot is clean (pluginKey only)
+PASS  known-bad combined (react useEffect, memberId+rrn, no hash/consent/use-client)
+
+15 passed, 0 failed

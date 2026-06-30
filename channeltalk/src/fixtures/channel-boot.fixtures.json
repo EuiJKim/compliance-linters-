@@ -1,0 +1,68 @@
+[
+  {"name": "CHT001 impersonation (memberId, no memberHash)",
+   "input": "ChannelIO('boot', {pluginKey:'x', memberId: user.id})",
+   "expected": [
+     {"rule_id": "CHT001", "severity": "error", "clause": "Channel Talk User Verification (memberHash/HMAC-SHA256)", "rewrite": "boot 호출에 서버에서 생성한 memberHash(HMAC-SHA256)를 memberId와 함께 전달"}
+   ]},
+  {"name": "CHT002 orphan memberHash",
+   "input": "ChannelIO('boot', {pluginKey:'x', memberHash: h})",
+   "expected": [
+     {"rule_id": "CHT002", "severity": "error", "clause": "Channel Talk Boot Option", "rewrite": "memberHash와 함께 memberId를 전달 (둘 다 필요)"}
+   ]},
+  {"name": "CHT003 static hardcoded hash",
+   "input": "ChannelIO('boot', {pluginKey:'x', memberId: user.id, memberHash: 'abc123def0'})",
+   "expected": [
+     {"rule_id": "CHT003", "severity": "error", "clause": "Channel Talk User Verification", "rewrite": "memberHash는 백엔드 생성값을 변수로 전달 (문자열 하드코딩 금지)"}
+   ]},
+  {"name": "CHT004 client-side HMAC secret",
+   "input": "const hash = crypto.createHmac('sha256', SECRET_KEY).update(id).digest('hex')",
+   "expected": [
+     {"rule_id": "CHT004", "severity": "error", "clause": "Channel Talk User Verification (secret key)", "rewrite": "HMAC 생성은 서버에서 수행하고 시크릿 키를 클라이언트에 두지 않음"}
+   ]},
+  {"name": "CHT004 clean (server-side note)",
+   "input": "// memberHash is generated on the server",
+   "expected": []},
+  {"name": "CHT005 sensitive PII overshare (consent-gated to isolate)",
+   "input": "if (consent) { ChannelIO('boot', {pluginKey:'x', profile:{ rrn:'900101-1234567' }}) }",
+   "expected": [
+     {"rule_id": "CHT005", "severity": "error", "clause": "개인정보보호법 제23조 민감정보·제24조 고유식별정보·제3조 최소수집", "rewrite": "주민번호·카드·계좌·비밀번호 등 민감/고유식별정보를 위젯 profile로 전송하지 않음(최소수집)"}
+   ]},
+  {"name": "CHT005 clean (minimal profile, consent-gated)",
+   "input": "if (consent) { ChannelIO('boot', {pluginKey:'x', profile:{ name:u.name, email:u.email }}) }",
+   "expected": []},
+  {"name": "CHT006 sync script tag",
+   "input": "<script src=\"https://cdn.channel.io/plugin/ch-plugin-web.js\"></script>",
+   "expected": [
+     {"rule_id": "CHT006", "severity": "warn", "clause": "Channel Talk Web Quickstart (async loading)", "rewrite": "SDK 스크립트를 async로 로드 (s.async = true)"}
+   ]},
+  {"name": "CHT006 clean (async)",
+   "input": "<script async src=\"https://cdn.channel.io/plugin/ch-plugin-web.js\"></script>",
+   "expected": []},
+  {"name": "CHT007 server-side risk (react, no use client)",
+   "input": "import { useEffect } from 'react'; useEffect(() => { ChannelIO('boot', {pluginKey:'x'}); }, []);",
+   "expected": [
+     {"rule_id": "CHT007", "severity": "info", "clause": "Channel Talk Web Quickstart (client-side only)", "rewrite": "SDK 호출을 클라이언트 전용으로 보장 ('use client' 등) — 자문(비차단)"}
+   ]},
+  {"name": "CHT007 clean (use client)",
+   "input": "'use client'; import { useEffect } from 'react'; useEffect(() => { ChannelIO('boot', {pluginKey:'x'}); }, []);",
+   "expected": []},
+  {"name": "CHT008 PII boot before consent",
+   "input": "ChannelIO('boot', {pluginKey:'x', profile:{ email: u.email }})",
+   "expected": [
+     {"rule_id": "CHT008", "severity": "warn", "clause": "개인정보보호법 제15조 동의·제26조 위탁", "rewrite": "사용자 동의 확인 후 profile을 포함해 boot 호출 (2023 미동의 이관 패턴 답습 주의)"}
+   ]},
+  {"name": "CHT008 clean (consent-gated)",
+   "input": "if (consent.marketing) { ChannelIO('boot', {pluginKey:'x', profile:{ email: u.email }}) }",
+   "expected": []},
+  {"name": "CHT009 anonymous boot is clean (pluginKey only)",
+   "input": "ChannelIO('boot', {pluginKey:'x'})",
+   "expected": []},
+  {"name": "known-bad combined (react useEffect, memberId+rrn, no hash/consent/use-client)",
+   "input": "import { useEffect } from 'react';\nuseEffect(() => { ChannelIO('boot', {pluginKey:'x', memberId: user.id, profile:{ rrn:'900101-1234567' }}); }, []);",
+   "expected": [
+     {"rule_id": "CHT001", "severity": "error", "clause": "Channel Talk User Verification (memberHash/HMAC-SHA256)", "rewrite": "boot 호출에 서버에서 생성한 memberHash(HMAC-SHA256)를 memberId와 함께 전달"},
+     {"rule_id": "CHT005", "severity": "error", "clause": "개인정보보호법 제23조 민감정보·제24조 고유식별정보·제3조 최소수집", "rewrite": "주민번호·카드·계좌·비밀번호 등 민감/고유식별정보를 위젯 profile로 전송하지 않음(최소수집)"},
+     {"rule_id": "CHT007", "severity": "info", "clause": "Channel Talk Web Quickstart (client-side only)", "rewrite": "SDK 호출을 클라이언트 전용으로 보장 ('use client' 등) — 자문(비차단)"},
+     {"rule_id": "CHT008", "severity": "warn", "clause": "개인정보보호법 제15조 동의·제26조 위탁", "rewrite": "사용자 동의 확인 후 profile을 포함해 boot 호출 (2023 미동의 이관 패턴 답습 주의)"}
+   ]}
+]

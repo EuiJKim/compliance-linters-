@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "channel-boot-guard": {
+      "command": "python3",
+      "args": ["${PLUGIN_ROOT}/linter/mcp_server.py"]
+    }
+  }
+}

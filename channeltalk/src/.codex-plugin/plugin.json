@@ -1,0 +1,7 @@
+{
+  "name": "channel-boot-guard",
+  "version": "0.1.0",
+  "description": "Static linter for Channel Talk (채널톡) SDK integration safety. Flags missing user-verification (memberHash/HMAC), client-side secrets, over-shared sensitive PII in the boot profile, sync script loading, and consent-before-boot — mapped to Channel Talk's own docs and 개인정보보호법. A brace-balanced boot_scope() primitive checks each boot() call exactly. Deterministic, stdlib-only.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
