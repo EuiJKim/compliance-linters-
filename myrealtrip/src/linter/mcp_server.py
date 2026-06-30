@@ -25,7 +25,7 @@ TOOLS = [
 
 
 def _text(path):
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8", errors="replace") as fh:
         return fh.read()
 
 

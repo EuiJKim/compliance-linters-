@@ -37,7 +37,7 @@ def selftest():
 
 
 def scan_path(path):
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8", errors="replace") as fh:
         text = fh.read()
     findings = scan(text)
     print(json.dumps({"findings": findings, "remediation": checklist(findings)}, ensure_ascii=False, indent=2))
@@ -45,9 +45,9 @@ def scan_path(path):
 
 
 def diff_paths(before, after):
-    with open(before, encoding="utf-8") as fh:
+    with open(before, encoding="utf-8", errors="replace") as fh:
         b = fh.read()
-    with open(after, encoding="utf-8") as fh:
+    with open(after, encoding="utf-8", errors="replace") as fh:
         a = fh.read()
     result = diff(b, a)
     print(json.dumps(result, ensure_ascii=False, indent=2))
